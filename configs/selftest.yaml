@@ -1,0 +1,58 @@
+# Offline end-to-end self-check config: synthetic data, tiny network, seconds to run.
+seed: 7
+
+data:
+  dataset: synthetic
+  root: ./data
+  labels_per_class: 8
+  synthetic_size: 256
+  image_size: 32
+  workers: 0
+
+model:
+  student: repnet
+  width: 16
+  num_blocks: [1, 1, 1]
+  teacher: repnet
+  teacher_width: 32
+  teacher_num_blocks: [1, 1, 1]
+  dropout: 0.0
+
+train:
+  epochs: 2
+  batch_size: 32
+  labeled_batch: 8
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  cosine: true
+  label_smoothing: 0.0
+
+distill:
+  enabled: true
+  temperature: 4.0
+  alpha: 0.7
+  hint_weight: 0.5
+  kd_on_unlabeled: true
+
+ssl:
+  enabled: true
+  tau: 0.9
+  pseudo_temperature: 0.5
+  lambda_u: 0.3
+  unsup_warmup: 1
+  pseudo_source: teacher
+
+deploy:
+  reparam: true
+  prune_ratio: 0.25
+  prune_layer_ratios: null
+  prune_skip_first: 1
+  prune_skip_last: 1
+  prune_min_keep: 8
+  prune_min_keep_ratio: 0.25
+  prune_finetune_epochs: 1
+  quant: qat
+  qat_epochs: 1
+  bits: 8
+  output_dir: ./runs/selftest

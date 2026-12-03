@@ -1,0 +1,89 @@
+{
+  "bits": 8,
+  "layers": [
+    {
+      "idx": 2,
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "act_scale": 0.01674400456249714,
+      "has_bias": true
+    },
+    {
+      "idx": 6,
+      "shape": [
+        12,
+        16,
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "act_scale": 0.045978300273418427,
+      "has_bias": true
+    },
+    {
+      "idx": 10,
+      "shape": [
+        24,
+        12,
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "act_scale": 0.10454549640417099,
+      "has_bias": true
+    },
+    {
+      "idx": 14,
+      "shape": [
+        64,
+        24,
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "act_scale": 0.07300341874361038,
+      "has_bias": true
+    }
+  ],
+  "head": {
+    "in_features": 64,
+    "out_features": 10
+  }
+}

@@ -1,0 +1,58 @@
+# LRNet default config: compute/memory-constrained + label-scarce deployment.
+seed: 42
+
+data:
+  dataset: cifar10           # cifar10 | cifar100 | synthetic
+  root: ./data
+  labels_per_class: 25        # labeled samples per class; the rest are unlabeled
+  synthetic_size: 512         # offline self-check sample count
+  image_size: 32
+  workers: 2
+
+model:
+  student: repnet            # repnet | mobilenetv2
+  width: 24                  # student base channels
+  num_blocks: [1, 2, 2]      # RepBlock count per stage
+  teacher: repnet
+  teacher_width: 64
+  teacher_num_blocks: [2, 2, 2]
+  dropout: 0.1
+
+train:
+  epochs: 60
+  batch_size: 128
+  labeled_batch: 64          # labeled samples per batch
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  cosine: true
+  label_smoothing: 0.0
+
+distill:
+  enabled: true
+  temperature: 4.0
+  alpha: 0.7                 # soft-target weight
+  hint_weight: 0.5           # FitNets feature alignment weight (0 disables)
+  kd_on_unlabeled: true      # teacher soft targets also cover unlabeled samples
+
+ssl:
+  enabled: true
+  tau: 0.95                  # pseudo-label confidence threshold
+  pseudo_temperature: 1.0    # sharpening temperature; 0.25~0.5 for short runs
+  lambda_u: 1.0
+  unsup_warmup: 5            # epochs of linear unsupervised warmup
+  pseudo_source: teacher     # teacher | student
+
+deploy:
+  reparam: true              # fold multi-branch training blocks into single 3x3
+  prune_ratio: 0.25          # default L1 channel pruning fraction
+  prune_layer_ratios: null   # optional per-conv list or {index: ratio} mapping
+  prune_skip_first: 1        # protect the stem (sees raw pixels)
+  prune_skip_last: 1         # protect the conv feeding the classifier head
+  prune_min_keep: 8          # absolute floor on retained channels
+  prune_min_keep_ratio: 0.25 # relative floor on retained channels
+  prune_finetune_epochs: 5
+  quant: qat                 # none | ptq | qat
+  qat_epochs: 5
+  bits: 8
+  output_dir: ./runs

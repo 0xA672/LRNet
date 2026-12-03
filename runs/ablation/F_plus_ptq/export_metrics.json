@@ -1,0 +1,163 @@
+{
+  "reparam_max_abs_diff": 1.1920928955078125e-07,
+  "prune": null,
+  "int8_package": {
+    "path": "/data/workspace/lowresource-net/runs/ablation/F_plus_ptq/int8_weights.npz",
+    "layers": 4,
+    "int8_weight_bytes": 25776,
+    "meta": {
+      "bits": 8,
+      "layers": [
+        {
+          "idx": 2,
+          "shape": [
+            16,
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.01674400456249714,
+          "has_bias": true
+        },
+        {
+          "idx": 6,
+          "shape": [
+            16,
+            16,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.04670986160635948,
+          "has_bias": true
+        },
+        {
+          "idx": 10,
+          "shape": [
+            32,
+            16,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.09784834086894989,
+          "has_bias": true
+        },
+        {
+          "idx": 14,
+          "shape": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.06589477509260178,
+          "has_bias": true
+        }
+      ],
+      "head": {
+        "in_features": 64,
+        "out_features": 10
+      }
+    },
+    "calibration_batches": 2
+  },
+  "onnx": null,
+  "stages": {
+    "train_state": {
+      "acc": 71.094,
+      "params": 29834,
+      "params_m": 0.0298,
+      "fp32_mb": 0.1138,
+      "int8_mb": 0.0285,
+      "mflops": 11.47,
+      "macs": 5735040,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 944.54,
+      "cpu_latency_ms": 0.939,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "reparam_deploy": {
+      "acc": 71.094,
+      "params": 26554,
+      "params_m": 0.0266,
+      "fp32_mb": 0.1013,
+      "int8_mb": 0.0253,
+      "mflops": 10.323,
+      "macs": 5161600,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 352.79,
+      "cpu_latency_ms": 0.46,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "int8_ptq": {
+      "acc": 71.875,
+      "params": 26554,
+      "params_m": 0.0266,
+      "fp32_mb": 0.1013,
+      "int8_mb": 0.0253,
+      "mflops": 10.323,
+      "macs": 5161600,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 352.79,
+      "cpu_latency_ms": 0.711,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    }
+  },
+  "summary": {
+    "acc_train": 71.094,
+    "acc_deploy": 71.094,
+    "acc_final": 71.875,
+    "param_reduction": 0.1099,
+    "flop_reduction": 0.1
+  }
+}

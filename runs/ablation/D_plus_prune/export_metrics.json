@@ -1,0 +1,113 @@
+{
+  "reparam_max_abs_diff": 1.1920928955078125e-07,
+  "prune": {
+    "ratio": 0.25,
+    "layer_ratios": [
+      0.0,
+      0.25,
+      0.25,
+      0.0
+    ],
+    "skip_first": 1,
+    "skip_last": 1,
+    "min_keep": 8,
+    "min_keep_ratio": 0.25,
+    "layers": [
+      {
+        "layer": 0,
+        "before": 16,
+        "after": 16,
+        "ratio": 0.0,
+        "protected": true
+      },
+      {
+        "layer": 1,
+        "before": 16,
+        "after": 12,
+        "ratio": 0.25,
+        "protected": false
+      },
+      {
+        "layer": 2,
+        "before": 32,
+        "after": 24,
+        "ratio": 0.25,
+        "protected": false
+      },
+      {
+        "layer": 3,
+        "before": 64,
+        "after": 64,
+        "ratio": 0.0,
+        "protected": true
+      }
+    ],
+    "final_channels": 64
+  },
+  "int8_package": null,
+  "onnx": null,
+  "stages": {
+    "train_state": {
+      "acc": 71.094,
+      "params": 29834,
+      "params_m": 0.0298,
+      "fp32_mb": 0.1138,
+      "int8_mb": 0.0285,
+      "mflops": 11.47,
+      "macs": 5735040,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 944.54,
+      "cpu_latency_ms": 0.965,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "reparam_deploy": {
+      "acc": 71.094,
+      "params": 26554,
+      "params_m": 0.0266,
+      "fp32_mb": 0.1013,
+      "int8_mb": 0.0253,
+      "mflops": 10.323,
+      "macs": 5161600,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 352.79,
+      "cpu_latency_ms": 0.358,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "pruned": {
+      "acc": 78.906,
+      "acc_before_finetune": 16.406,
+      "params": 19342,
+      "params_m": 0.0193,
+      "fp32_mb": 0.0738,
+      "int8_mb": 0.0184,
+      "mflops": 7.522,
+      "macs": 3760768,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 304.79,
+      "cpu_latency_ms": 0.355,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    }
+  },
+  "summary": {
+    "acc_train": 71.094,
+    "acc_deploy": 71.094,
+    "acc_final": 78.906,
+    "param_reduction": 0.3517,
+    "flop_reduction": 0.3442
+  }
+}

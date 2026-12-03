@@ -1,0 +1,51 @@
+{
+  "reparam_max_abs_diff": 1.341104507446289e-07,
+  "prune": null,
+  "int8_package": null,
+  "onnx": null,
+  "stages": {
+    "train_state": {
+      "acc": 79.688,
+      "params": 29834,
+      "params_m": 0.0298,
+      "fp32_mb": 0.1138,
+      "int8_mb": 0.0285,
+      "mflops": 11.47,
+      "macs": 5735040,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 944.54,
+      "cpu_latency_ms": 0.741,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "reparam_deploy": {
+      "acc": 79.688,
+      "params": 26554,
+      "params_m": 0.0266,
+      "fp32_mb": 0.1013,
+      "int8_mb": 0.0253,
+      "mflops": 10.323,
+      "macs": 5161600,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 352.79,
+      "cpu_latency_ms": 0.291,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    }
+  },
+  "summary": {
+    "acc_train": 79.688,
+    "acc_deploy": 79.688,
+    "acc_final": 79.688,
+    "param_reduction": 0.1099,
+    "flop_reduction": 0.1
+  }
+}

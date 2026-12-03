@@ -1,0 +1,224 @@
+{
+  "reparam_max_abs_diff": 1.1920928955078125e-07,
+  "prune": {
+    "ratio": 0.25,
+    "layer_ratios": [
+      0.0,
+      0.25,
+      0.25,
+      0.0
+    ],
+    "skip_first": 1,
+    "skip_last": 1,
+    "min_keep": 8,
+    "min_keep_ratio": 0.25,
+    "layers": [
+      {
+        "layer": 0,
+        "before": 16,
+        "after": 16,
+        "ratio": 0.0,
+        "protected": true
+      },
+      {
+        "layer": 1,
+        "before": 16,
+        "after": 12,
+        "ratio": 0.25,
+        "protected": false
+      },
+      {
+        "layer": 2,
+        "before": 32,
+        "after": 24,
+        "ratio": 0.25,
+        "protected": false
+      },
+      {
+        "layer": 3,
+        "before": 64,
+        "after": 64,
+        "ratio": 0.0,
+        "protected": true
+      }
+    ],
+    "final_channels": 64
+  },
+  "int8_package": {
+    "path": "/data/workspace/lowresource-net/runs/ablation/E_plus_qat/int8_weights.npz",
+    "layers": 4,
+    "int8_weight_bytes": 18576,
+    "meta": {
+      "bits": 8,
+      "layers": [
+        {
+          "idx": 2,
+          "shape": [
+            16,
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.01674400456249714,
+          "has_bias": true
+        },
+        {
+          "idx": 6,
+          "shape": [
+            12,
+            16,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.04524623975157738,
+          "has_bias": true
+        },
+        {
+          "idx": 10,
+          "shape": [
+            24,
+            12,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.07714005559682846,
+          "has_bias": true
+        },
+        {
+          "idx": 14,
+          "shape": [
+            64,
+            24,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "act_scale": 0.054097358137369156,
+          "has_bias": true
+        }
+      ],
+      "head": {
+        "in_features": 64,
+        "out_features": 10
+      }
+    }
+  },
+  "onnx": null,
+  "stages": {
+    "train_state": {
+      "acc": 71.094,
+      "params": 29834,
+      "params_m": 0.0298,
+      "fp32_mb": 0.1138,
+      "int8_mb": 0.0285,
+      "mflops": 11.47,
+      "macs": 5735040,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 944.54,
+      "cpu_latency_ms": 0.716,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "reparam_deploy": {
+      "acc": 71.094,
+      "params": 26554,
+      "params_m": 0.0266,
+      "fp32_mb": 0.1013,
+      "int8_mb": 0.0253,
+      "mflops": 10.323,
+      "macs": 5161600,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 352.79,
+      "cpu_latency_ms": 0.46,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "pruned": {
+      "acc": 78.906,
+      "acc_before_finetune": 16.406,
+      "params": 19342,
+      "params_m": 0.0193,
+      "fp32_mb": 0.0738,
+      "int8_mb": 0.0184,
+      "mflops": 7.522,
+      "macs": 3760768,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 304.79,
+      "cpu_latency_ms": 0.368,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    },
+    "int8_qat": {
+      "acc": 82.031,
+      "params": 19342,
+      "params_m": 0.0193,
+      "fp32_mb": 0.0738,
+      "int8_mb": 0.0184,
+      "mflops": 7.522,
+      "macs": 3760768,
+      "peak_activation_kb": 64.0,
+      "total_activation_kb": 304.79,
+      "cpu_latency_ms": 0.695,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ]
+    }
+  },
+  "summary": {
+    "acc_train": 71.094,
+    "acc_deploy": 71.094,
+    "acc_final": 82.031,
+    "param_reduction": 0.3517,
+    "flop_reduction": 0.3442
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "best_acc": 79.688,
+  "history": [
+    {
+      "epoch": 1,
+      "test_acc": 22.656,
+      "loss": 1.95728,
+      "ce": 1.95728,
+      "kd": 0.0,
+      "unsup": 0.0,
+      "keep": 0.0
+    },
+    {
+      "epoch": 2,
+      "test_acc": 79.688,
+      "loss": 1.02873,
+      "ce": 1.02873,
+      "kd": 0.0,
+      "unsup": 0.0,
+      "keep": 0.0
+    }
+  ],
+  "labeled": 80,
+  "unlabeled": 176,
+  "params": 29834
+}
